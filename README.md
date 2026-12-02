@@ -48,6 +48,7 @@ silently.
 | `focus-1.jpg` `focus-2.jpg` | Focus on desktop and on a phone |
 | `detail-3.jpg` `detail-4.jpg` | The granular craft slides in Part 02 |
 | `slop-paper/launch/dash/dev.jpg` | The four default AI looks, for the comparison |
+| `tobi-article.jpg` | The skill slide in Part 03 — a screenshot of Tobi's post |
 | `studio.jpg` | Spare landscape frame |
 | `lms-desktop.jpg` `lms-phone.jpg` | Spare — the KayKav LMS |
 | `work-1.jpg` … `work-6.jpg` | Picture tiles on the draggable work canvas |

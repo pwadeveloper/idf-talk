@@ -349,3 +349,15 @@ body.is-mini { pointer-events: none; }
 .measure div { border-top: 2px solid var(--line); padding-top: 14px; }
 .measure .mk { font-size: 20px; color: var(--soft); }
 .measure .mv { font-size: 30px; letter-spacing: -0.4px; margin-top: 4px; }
+
+/* ── The skill, beside its source ────────────────────────────────────────── */
+.source { display: grid; grid-template-columns: 1fr 560px; gap: 72px; align-items: start; margin-top: 44px; }
+.moves { display: grid; }
+.move { display: grid; grid-template-columns: 76px 1fr; gap: 24px; align-items: baseline; border-top: 2px solid var(--line); padding: 20px 0; }
+.move:last-child { border-bottom: 2px solid var(--line); }
+.move .mn { font-size: 44px; line-height: 1; letter-spacing: -1.2px; color: var(--blue); }
+.move h3 { font-size: 34px; line-height: 1.1; letter-spacing: -0.6px; }
+.move p { font-size: 22px; line-height: 1.32; color: var(--soft); margin-top: 8px; }
+.source .shot { height: 498px; }
+.source-cap { font-size: 19px; line-height: 1.35; color: var(--soft); margin-top: 14px; }
+.source-cap b { color: var(--ink); font-weight: 500; }
