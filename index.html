@@ -84,15 +84,23 @@
 </section>
 
 <!-- 06 -->
-<section class="slide bleed" data-title="Where it's made"
-  data-notes="A breath. One line: everything you're about to see was made in Kaduna, by a small team, for clients who count every naira. Constraint is the reason the method is strict.">
-  <div class="shot" data-img="studio.jpg" data-alt="the studio, a shoot, or the team at work"></div>
-  <div class="shade"></div>
-  <div class="bleed-text">
-    <p class="kicker rise">Kaduna, Nigeria</p>
-    <h2 class="title rise" style="--i:1">Made by a small team,<br>for clients who count<br>every naira.</h2>
+<section class="slide rows" data-title="Who Focus was built for"
+  data-notes="The client, and the brief in one sentence. Twelve weeks in Kaduna: write, shoot, light, cut, then screen it for an audience. The students write on borrowed laptops with bad internet — that sentence is the whole product brief for Focus, and everything in the next few slides follows from it.">
+  <div>
+    <p class="kicker rise">Who it was built for</p>
+    <h2 class="title rise" style="--i:1">The Film &amp; Content School Africa</h2>
   </div>
-  <div class="foot"><p>Multimudia Studios</p><p class="pg"></p></div>
+  <div class="duo">
+    <div class="rise" style="--i:2">
+      <div class="shot fit" data-img="detail-1.jpg" data-alt="the school's own site"></div>
+      <p class="cap"><b>Twelve weeks in Kaduna</b>Write, shoot, light, cut and finish real work — then screen it in front of an audience.</p>
+    </div>
+    <div class="rise" style="--i:3">
+      <div class="shot fit" data-img="detail-2.jpg" data-alt="the film production track"></div>
+      <p class="cap"><b>Students on borrowed laptops</b>That one sentence is the entire product brief for Focus.</p>
+    </div>
+  </div>
+  <div class="foot"><p>filmschool.africa — Focus is built for their students</p><p class="pg"></p></div>
 </section>
 
 <!-- 07 -->
@@ -219,6 +227,78 @@
   <div class="foot"><p>Part 01 — Focus</p><p class="pg"></p></div>
 </section>
 
+<!-- Focus: the decisions -->
+<section class="slide rows" data-title="Focus — one day, eleven decisions"
+  data-notes="Open the repo here if you can. The honest headline: the first commit is 16,000 lines and the machine wrote most of it in an afternoon. Everything under it is a decision — and the decisions are the product. Two of them arrived three days later, after someone actually wrote on it.">
+  <div>
+    <p class="kicker rise">Part 01 — the walkthrough</p>
+    <h2 class="title rise" style="--i:1">One day of building.<br>Eleven decisions.</h2>
+  </div>
+  <div class="commits">
+    <div class="commit machine rise" style="--i:2"><p class="c-when">28 Oct</p><p class="c-what">Initial commit — a distraction-free screenwriting app</p><p class="c-diff">+16,021 lines</p></div>
+    <div class="commit rise" style="--i:3"><p class="c-when">28 Oct</p><p class="c-what">Add a welcome page, and title-page fields in the export</p><p class="c-diff">+507 / −151</p></div>
+    <div class="commit rise" style="--i:3"><p class="c-when">28 Oct</p><p class="c-what">Add the writers room, the _focus logo and the _f favicon</p><p class="c-diff">+2,743</p></div>
+    <div class="commit rise" style="--i:4"><p class="c-when">28 Oct</p><p class="c-what">Sync each writer's scripts across devices with one passkey<span class="tagy">no email, no password</span></p><p class="c-diff">+1,219 / −629</p></div>
+    <div class="commit rise" style="--i:4"><p class="c-when">28 Oct</p><p class="c-what">Add recovery codes, and Face ID / Touch ID for writers rooms</p><p class="c-diff">+1,508 / −161</p></div>
+    <div class="commit rise" style="--i:5"><p class="c-when">28 Oct</p><p class="c-what">Protect personal scripts with Face ID, and make Focus installable</p><p class="c-diff">+6,022 / −1,438</p></div>
+    <div class="commit rise" style="--i:5"><p class="c-when">28 Oct</p><p class="c-what">Make installing Focus discoverable on every device</p><p class="c-diff">+396 / −31</p></div>
+    <div class="commit rise" style="--i:6"><p class="c-when">31 Oct</p><p class="c-what">Keep the formatting toolbar off the text you've selected<span class="tagy">after someone wrote on it</span></p><p class="c-diff">+84 / −58</p></div>
+    <div class="commit rise" style="--i:6"><p class="c-when">31 Oct</p><p class="c-what">Export scripts as true PDFs, named by title, writer and draft</p><p class="c-diff">+762 / −65</p></div>
+  </div>
+  <div class="foot"><p>Part 01 — pwadeveloper/focus</p><p class="pg"></p></div>
+</section>
+
+<section class="slide rows" data-title="Focus — four decisions"
+  data-notes="Walk these slowly, they are the heart of the talk. Each one has a reason the model could not have known: students share devices, lose phones, write offline, and hand a lecturer a page count. The model proposed sign-up, email login, and the browser print dialogue — all three were wrong here.">
+  <div>
+    <p class="kicker rise">Part 01</p>
+    <h2 class="title rise" style="--i:1">Four decisions it could not<br>have made for me</h2>
+  </div>
+  <div class="steps">
+    <div class="step rise" style="--i:2"><p class="n">01</p><h3>No account at all</h3><p class="t">Scripts live on the device; nobody signs up with an email. A student with no data can still open Focus and write. Sync is something you opt into, not a gate you pass.</p></div>
+    <div class="step rise" style="--i:3"><p class="n">02</p><h3>A passkey, not a password</h3><p class="t">You get a code like DOLLY-7K2M-9QXA once, plus a recovery code. Your name and that code sign you in anywhere, and case, spaces and dashes don't matter — because it gets typed by hand, on someone else's laptop.</p></div>
+    <div class="step rise" style="--i:4"><p class="n">03</p><h3>The PDF is drawn, not printed</h3><p class="t">pdf-lib draws US Letter directly: Courier Prime 12pt embedded, six lines and ten characters to the inch, 1.5in left margin. The browser's print engine gives every student a different page count — and the lecturer marks page counts.</p></div>
+    <div class="step rise" style="--i:5"><p class="n">04</p><h3>Scenes lock, not documents</h3><p class="t">Opening a scene holds it; it frees when that device moves on or stops typing for ten minutes. An offline edit that clashes is kept as "(Name's version)" rather than lost. Nobody's writing disappears.</p></div>
+  </div>
+  <div class="foot"><p>Part 01 — Focus</p><p class="pg"></p></div>
+</section>
+
+<section class="slide" data-title="Focus — the granular one"
+  data-notes="The slide to slow all the way down on. Courier Prime has no Yoruba dotted letters and no naira sign. Noto Sans Mono has both — and the same character width, so substituting it does not move a single line break, and a 54-line page stays a 54-line page. No model asked whether the page count survives a Nigerian name. That question is the job.">
+  <p class="kicker rise">Part 01 — the decision nobody prompts for</p>
+  <h2 class="title rise" style="--i:1; font-size:76px">Does the page count survive<br>a Nigerian name?</h2>
+  <div class="spec" style="margin-top:56px">
+    <div class="rise" style="--i:2">
+      <p class="glyphs">Ẹ ọ ṣ <span>₦</span></p>
+      <div class="measure">
+        <div><p class="mk">Courier Prime</p><p class="mv">No dotted letters, no ₦</p></div>
+        <div><p class="mk">Noto Sans Mono</p><p class="mv">Has both</p></div>
+        <div><p class="mk">Why it works</p><p class="mv">Identical character width</p></div>
+      </div>
+    </div>
+    <div class="rise" style="--i:3">
+      <p class="spec-note">Screenplays are measured, not just typeset: <b>six lines and ten characters to the inch, 54 lines to a page.</b> A fallback font with a different width would reflow every line and change the page count — and page count is what a lecturer marks.</p>
+      <p class="spec-note" style="margin-top:24px">So the fallback was chosen for its <b>advance width</b>, not its looks. Ẹniọlá renders, ₦ renders, and not one line break moves.</p>
+    </div>
+  </div>
+  <div class="foot"><p>Part 01 — Focus, src/screenplayPdf.ts</p><p class="pg"></p></div>
+</section>
+
+<section class="slide rows" data-title="Focus — what changed"
+  data-notes="Every one of these came from watching a person write, not from a prompt. Say that plainly: the model shipped the feature; use told me the feature was wrong. Three days between the build and these four fixes.">
+  <div>
+    <p class="kicker rise">Part 01</p>
+    <h2 class="title rise" style="--i:1">What changed once<br>somebody actually used it</h2>
+  </div>
+  <div class="steps">
+    <div class="step rise" style="--i:2"><p class="n">01</p><h3>Typewriter scrolling, on by default</h3><p class="t">It shipped off. On a phone the line you're writing kept sliding under your thumb, so on phones it now starts on.</p></div>
+    <div class="step rise" style="--i:3"><p class="n">02</p><h3>The outline rail became a scrubber</h3><p class="t">A column of tick marks is a mouse idea. On a touch screen it had to become something you drag.</p></div>
+    <div class="step rise" style="--i:4"><p class="n">03</p><h3>The toolbar got out of the way</h3><p class="t">The formatting pill sat on top of the text you had just selected — the one thing you were looking at.</p></div>
+    <div class="step rise" style="--i:5"><p class="n">04</p><h3>Install became per-platform steps</h3><p class="t">Apple won't let a website show an install prompt, so iPhone users get Share → Add to Home Screen. One button was a lie on half the devices in the room.</p></div>
+  </div>
+  <div class="foot"><p>Part 01 — three days after the build</p><p class="pg"></p></div>
+</section>
+
 <!-- 14 -->
 <section class="slide opener" data-title="02 — Where it gets worse"
   data-notes="Shift in tone. Say: this is the part I care most about, because the damage is invisible for about three weeks — until a user meets the work.">
@@ -306,6 +386,62 @@
   <div class="foot"><p>Part 02 — live</p><p class="pg"></p></div>
 </section>
 
+<section class="slide rows" data-title="Default, then decided"
+  data-notes="Same five minutes of work in both. The left is what you get when the brief is adjectives. The right is one of my own pages, where the type was chosen for the subject and the accent appears once. Point at the specifics, not the vibe — that is the whole lesson of this part.">
+  <div>
+    <p class="kicker rise">Part 02 — the same five minutes</p>
+    <h2 class="title rise" style="--i:1">Default, then decided</h2>
+  </div>
+  <div class="vs">
+    <div class="vs-col rise" style="--i:2">
+      <p class="vs-k bad">What the brief "modern, clean" buys</p>
+      <div class="shot" data-img="slop-launch.jpg" data-alt="the default launch page"></div>
+      <div class="vs-list">
+        <p>A pill above the headline, because every launch page has one</p>
+        <p>A gradient that means nothing about the product</p>
+        <p>A screenshot tilted to hide that there's nothing to show</p>
+      </div>
+    </div>
+    <div class="vs-col rise" style="--i:3">
+      <p class="vs-k good">What a reference and a constraint buy</p>
+      <div class="shot" data-img="detail-4.jpg" data-alt="a page built with a concrete idea"></div>
+      <div class="vs-list">
+        <p>A serif chosen because the subject is a wedding, not software</p>
+        <p>One sentence of copy that could only be about this product</p>
+        <p>Real photography, cropped on purpose, not a glow</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><p>Part 02</p><p class="pg"></p></div>
+</section>
+
+<section class="slide rows" data-title="Granular"
+  data-notes="Zoom in. These are four details from my own shipped work, and each one is a decision a model will not make unless you make it first. Invite them to name the equivalent detail in their current project — that is the exercise.">
+  <div>
+    <p class="kicker rise">Part 02 — where the craft actually shows</p>
+    <h2 class="title rise" style="--i:1">Four choices a model<br>won't make for you</h2>
+  </div>
+  <div class="quad">
+    <div class="quad-cell rise" style="--i:2">
+      <div class="shot" data-img="detail-1.jpg" data-alt="a headline set in Delight Black"></div>
+      <div><h3>A typeface with an opinion</h3><p>Delight Black, set tight and huge, because a film school should feel like a poster — not a SaaS homepage.</p></div>
+    </div>
+    <div class="quad-cell rise" style="--i:3">
+      <div class="shot" data-img="detail-2.jpg" data-alt="label, heading and body hierarchy"></div>
+      <div><h3>Three levels of type, and no more</h3><p>Label, heading, body. Every section on the page obeys it, so a reader learns the page once.</p></div>
+    </div>
+    <div class="quad-cell rise" style="--i:4">
+      <div class="shot" data-img="detail-3.jpg" data-alt="screenplay formatting"></div>
+      <div><h3>A format somebody else owns</h3><p>Screenplay indentation isn't a style choice — it's an industry standard a lecturer marks against.</p></div>
+    </div>
+    <div class="quad-cell rise" style="--i:5">
+      <div class="shot" data-img="detail-4.jpg" data-alt="an editorial hero"></div>
+      <div><h3>Copy that only fits one product</h3><p>"Plan your wedding like you would design a brand." Swap the logo and that line stops making sense — which is the test.</p></div>
+    </div>
+  </div>
+  <div class="foot"><p>Part 02</p><p class="pg"></p></div>
+</section>
+
 <!-- 17 -->
 <section class="slide rows" data-title="Three quieter failures"
   data-notes="These cost money, not taste. Personas that agree with you is the worst — I've watched teams validate a product against a user the model invented. Bopinc line: research was the entire job there, and a synthetic persona dies in the first field visit.">
@@ -329,6 +465,21 @@
     <div class="opener-col"><p class="name rise" style="--i:1">Keeping<br>generic work<br>away from<br>users</p></div>
   </div>
   <div class="foot"><p>Part 03</p><p class="pg"></p></div>
+</section>
+
+<section class="slide rows" data-title="The skill that runs the review"
+  data-notes="This is the part people ask for afterwards: it is not a prompt, it is a saved skill the model loads before it designs anything. Four moves, in order. Read them out, then say the honest bit — the skill does not supply taste, it just refuses to let the model start without any.">
+  <div>
+    <p class="kicker rise">Part 03 — how I actually enforce this</p>
+    <h2 class="title rise" style="--i:1">It's a skill, not a prompt</h2>
+  </div>
+  <div class="steps">
+    <div class="step rise" style="--i:2"><p class="n">01</p><h3>Concept before layout</h3><p class="t">No pixels until there's an idea and a concrete reference to design from. "Modern and clean" is refused as an input.</p></div>
+    <div class="step rise" style="--i:3"><p class="n">02</p><h3>The default-look check</h3><p class="t">Hold the output against the four known defaults. Three shared traits with any of them and it goes back to the idea, not to the prompt.</p></div>
+    <div class="step rise" style="--i:4"><p class="n">03</p><h3>Name the signature move</h3><p class="t">One thing a user would describe to a friend. If it can't be named in a sentence, there isn't one yet.</p></div>
+    <div class="step rise" style="--i:5"><p class="n">04</p><h3>Run the swap test</h3><p class="t">Competitor's logo on it. Nothing feels wrong, nothing was decided. Start again.</p></div>
+  </div>
+  <div class="foot"><p>Part 03 — method from Tobi Adonadon, "How to Make Claude Design Like a Real Studio"</p><p class="pg"></p></div>
 </section>
 
 <!-- 19 — live demo -->
@@ -402,13 +553,15 @@
 </section>
 
 <!-- 23 -->
-<section class="slide bleed" data-title="In a room, not a thread"
-  data-notes="Picture of a class. Say: this method was not invented at a desk, it came out of teaching it to people with no code background and watching exactly where they got stuck. Every one of them got stuck at the brief, never at the tool.">
-  <div class="shot" data-img="class.jpg" data-alt="a KayKav class, cohort or demo day"></div>
-  <div class="shade"></div>
-  <div class="bleed-text">
-    <p class="kicker rise">KayKav Academy</p>
-    <h2 class="title rise" style="--i:1">Everyone got stuck<br>at the brief.<br>Nobody at the tool.</h2>
+<section class="slide statement" data-title="In a room, not a thread"
+  data-notes="This method was not invented at a desk. It came out of teaching it to people with no code background and watching exactly where they got stuck. Every single one got stuck at the brief, and not one got stuck at the tool. Say it, then pause.">
+  <div>
+    <p class="kicker rise">What teaching it taught me</p>
+    <h2 class="lead rise" style="--i:1">Everyone got stuck at the brief.<br>Nobody got stuck at the tool.</h2>
+  </div>
+  <div class="pairs">
+    <div class="pair rise" style="--i:2"><p class="pair-k">Where the hours went</p><p class="pair-v">Deciding who it was for, and what the one move was. Never on the model, the prompt, or the stack.</p></div>
+    <div class="pair rise" style="--i:3"><p class="pair-k">So the teaching changed</p><p class="pair-v">Less time on tools, more on writing a brief you could hand to a stranger — human or otherwise.</p></div>
   </div>
   <div class="foot"><p>Part 04</p><p class="pg"></p></div>
 </section>

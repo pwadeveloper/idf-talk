@@ -43,12 +43,14 @@ silently.
 
 | File | Where it lands |
 | --- | --- |
-| `cover.jpg` | Right-hand panel of the title slide (portrait, roughly 620×880) |
-| `studio.jpg` | Full-bleed — "Made by a small team" (landscape, 1920×1080) |
-| `focus-1.jpg` | The Focus editor |
-| `focus-2.jpg` | Focus on a phone, offline |
-| `class.jpg` | Full-bleed — a KayKav class or demo day (1920×1080) |
-| `work-1.jpg` … `work-6.jpg` | Picture tiles on the draggable work canvas (400×380) |
+| `cover.jpg` | Right-hand panel of the title slide — your headshot |
+| `detail-1.jpg` `detail-2.jpg` | Slide 06, The Film & Content School Africa |
+| `focus-1.jpg` `focus-2.jpg` | Focus on desktop and on a phone |
+| `detail-3.jpg` `detail-4.jpg` | The granular craft slides in Part 02 |
+| `slop-paper/launch/dash/dev.jpg` | The four default AI looks, for the comparison |
+| `studio.jpg` | Spare landscape frame |
+| `lms-desktop.jpg` `lms-phone.jpg` | Spare — the KayKav LMS |
+| `work-1.jpg` … `work-6.jpg` | Picture tiles on the draggable work canvas |
 
 JPG or PNG both work; the names just need to match. Landscape files for the
 full-bleed slides, roughly square or portrait for the tiles.
