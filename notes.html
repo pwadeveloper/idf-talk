@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presenter notes — UX design and AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0E0F11; --paper:#F5F4F0; --soft:#9A988F; --blue:#5B86F0; --line:#26272B; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--ink); color:var(--paper);
+    font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  body { display:grid; grid-template-rows:auto 1fr auto; height:100vh; padding:20px 24px; gap:18px; }
+
+  .top { display:flex; align-items:baseline; justify-content:space-between; gap:24px; border-bottom:1px solid var(--line); padding-bottom:14px; }
+  .where { font-size:15px; color:var(--soft); letter-spacing:0.6px; text-transform:uppercase; }
+  .where b { color:var(--paper); font-weight:500; }
+  .clocks { display:flex; align-items:baseline; gap:22px; }
+  .elapsed { font-size:52px; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-1.5px; }
+  .elapsed.run { color:var(--blue); }
+  .elapsed.over { color:#F0785B; }
+  .tod { font-size:18px; color:var(--soft); font-variant-numeric:tabular-nums; }
+  .remain { font-size:15px; color:var(--soft); }
+
+  .main { display:grid; grid-template-columns: 1fr 440px; gap:24px; min-height:0; }
+  .notes { min-height:0; overflow:auto; }
+  .slide-title { font-size:34px; line-height:1.1; letter-spacing:-1px; margin:0 0 16px; }
+  .note-body { font-size:24px; line-height:1.5; color:#E4E2DC; max-width:70ch; white-space:pre-wrap; }
+  .note-body.none { color:var(--soft); font-style:italic; }
+
+  .side { display:flex; flex-direction:column; gap:16px; min-height:0; }
+  .preview { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#000; position:relative; aspect-ratio:16/9; flex:none; }
+  .preview iframe { position:absolute; left:0; top:0; width:1920px; height:1080px; border:0; transform-origin:0 0; pointer-events:none; }
+  .next { border-top:1px solid var(--line); padding-top:14px; }
+  .next .k { font-size:13px; letter-spacing:1px; text-transform:uppercase; color:var(--soft); }
+  .next .v { font-size:22px; line-height:1.2; margin-top:6px; letter-spacing:-0.4px; }
+  .bar { height:4px; background:var(--line); border-radius:2px; overflow:hidden; margin-top:auto; flex:none; }
+  .bar i { display:block; height:100%; background:var(--blue); width:0; transition:width 300ms ease; }
+
+  .foot { display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--line); padding-top:14px; }
+  .keys { font-size:14px; color:var(--soft); }
+  .keys kbd { font:inherit; background:#1C1D21; border:1px solid var(--line); border-radius:5px; padding:2px 7px; margin:0 2px; color:#CFCDC6; }
+  .btns { display:flex; gap:8px; }
+  button { font:inherit; font-size:15px; color:var(--paper); background:#1C1D21; border:1px solid var(--line); border-radius:8px; padding:9px 16px; cursor:pointer; }
+  button:hover { background:#25262B; }
+  .status { font-size:13px; color:var(--soft); }
+  .status.live { color:#6FCF97; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <p class="where">Slide <b id="num">—</b> of <b id="total">—</b> · <span id="where-title">…</span></p>
+    <div class="clocks">
+      <span class="remain" id="remain"></span>
+      <span class="tod" id="tod"></span>
+      <span class="elapsed" id="elapsed">00:00</span>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="notes">
+      <h1 class="slide-title" id="title">Waiting for the deck…</h1>
+      <div class="note-body none" id="note">Open the deck window and press <b>P</b>, or keep this window beside it — it follows along.</div>
+    </div>
+    <div class="side">
+      <div class="preview"><iframe id="prev-frame" src="index.html?view=mini#1" title="Current slide"></iframe></div>
+      <div class="next"><p class="k">Next</p><p class="v" id="next-title">—</p></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p class="keys"><kbd>←</kbd><kbd>→</kbd> move · <kbd>T</kbd> timer · <kbd>R</kbd> restart · <kbd>F</kbd> fullscreen</p>
+    <div class="btns">
+      <button type="button" id="prev">← Back</button>
+      <button type="button" id="timer">Start timer</button>
+      <button type="button" id="next">Forward →</button>
+    </div>
+    <p class="status" id="status">not linked</p>
+  </div>
+
+<script src="sync.js"></script>
+<script>
+// Presenter view: mirrors the deck, shows the notes, and can drive it.
+const el = (id) => document.getElementById(id);
+const LENGTH_MIN = 60; // the session's length, for the countdown
+let state = { slide: 1, total: 1, title: '', note: '', nextTitle: '', ms: 0, running: false };
+
+function paint() {
+  el('num').textContent = String(state.slide).padStart(2, '0');
+  el('total').textContent = state.total;
+  el('where-title').textContent = state.title || '';
+  el('title').textContent = state.title || '—';
+  const n = el('note');
+  n.textContent = state.note || 'No notes on this slide.';
+  n.classList.toggle('none', !state.note);
+  el('next-title').textContent = state.nextTitle || 'End of deck';
+  el('bar').style.width = `${(state.slide / Math.max(1, state.total)) * 100}%`;
+  el('timer').textContent = state.running ? 'Pause timer' : (state.ms ? 'Resume timer' : 'Start timer');
+  const f = el('prev-frame');
+  if (f.contentWindow) { try { f.contentWindow.postMessage({ deck: 'goto', slide: state.slide }, '*'); } catch {} }
+}
+
+function fitPreview() {
+  const f = el('prev-frame'), box = f.parentElement.getBoundingClientRect();
+  f.style.transform = `scale(${box.width / 1920})`;
+}
+addEventListener('resize', fitPreview);
+
+function paintClock() {
+  const s = Math.floor(state.ms / 1000);
+  const e = el('elapsed');
+  e.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  e.classList.toggle('run', state.running);
+  e.classList.toggle('over', s > LENGTH_MIN * 60);
+  const left = LENGTH_MIN * 60 - s;
+  el('remain').textContent = state.running || s > 0
+    ? (left >= 0 ? `${Math.floor(left / 60)} min left` : `${Math.floor(-left / 60)} min over`)
+    : `${LENGTH_MIN} min session`;
+  const d = new Date();
+  el('tod').textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+setInterval(paintClock, 500);
+
+const sync = makeSync('presenter', (msg) => {
+  if (msg.type === 'state') { state = { ...state, ...msg.state }; el('status').textContent = 'linked to deck'; el('status').classList.add('live'); paint(); paintClock(); }
+});
+function send(type, extra) { sync.send({ type, ...extra }); }
+
+el('prev').addEventListener('click', () => send('prev'));
+el('next').addEventListener('click', () => send('next'));
+el('timer').addEventListener('click', () => send('timer'));
+addEventListener('keydown', (e) => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); send('next'); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); send('prev'); }
+  else if (e.key === 't' || e.key === 'T') send('timer');
+  else if (e.key === 'r' || e.key === 'R') send('first');
+  else if (e.key === 'f' || e.key === 'F') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch {} }
+});
+send('hello');
+paint(); paintClock(); fitPreview();
+el('prev-frame').addEventListener('load', () => { fitPreview(); paint(); });
+</script>
+</body>
+</html>
