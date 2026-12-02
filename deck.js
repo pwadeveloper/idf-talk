@@ -47,7 +47,7 @@ const clean = (s) => (s || '').replace(/&amp;/g, '&');
 function paintNotes() {
   const s = slides[current];
   if (!s || !notesEl) return;
-  notesTitle.textContent = `${String(current + 1).padStart(2, '0')} — ${clean(s.dataset.title)}`;
+  notesTitle.textContent = `${String(current + 1).padStart(2, '0')}, ${clean(s.dataset.title)}`;
   notesBody.textContent = s.dataset.notes || 'No notes on this slide.';
 }
 
@@ -132,7 +132,7 @@ function sendState() {
 
 function openPresenter() {
   const w = window.open('notes.html', 'ixdf-presenter', 'width=1280,height=860');
-  if (!w) { alert('Allow pop-ups for this page, then press P again — or just open notes.html in a second window.'); return; }
+  if (!w) { alert('Allow pop-ups for this page, then press P again, or just open notes.html in a second window.'); return; }
   window.presenterWindow = w;
   setTimeout(sendState, 800);
   setTimeout(sendState, 2000);
@@ -140,11 +140,11 @@ function openPresenter() {
 
 // ── The work: a canvas of everything, dragged without end ───────────────────
 const WORK = [
-  ['Product', 'TimelyCare', 'Physician and patient apps, end to end — plus the design system underneath them.', 'ink'],
+  ['Product', 'TimelyCare', 'Physician and patient apps, end to end, plus the design system underneath them.', 'ink'],
   ['Research', 'Bopinc', 'Senior global UX designer. Research was not a phase there, it was the whole job.', ''],
   ['Taught', 'Built, Not Prompted', 'Non-developers shipping deployed MVPs with AI tools.', 'blue'],
   ['Built', 'Focus', 'A free screenwriting PWA for film school students. Offline first, no sign-up.', 'blue'],
-  ['Built', 'KayKav LMS', 'Courses, lessons, quizzes and grading — designed it, then built it.', 'ink'],
+  ['Built', 'KayKav LMS', 'Courses, lessons, quizzes and grading, designed it, then built it.', 'ink'],
   ['Film', 'More Than a Game', 'Documentary for a state mental health agency.', 'ink'],
   ['Product', 'Toptal', 'Senior product designer on client work, in parallel with the studio.', ''],
   ['Taught', 'Druids Alpha', 'A masterclass on AI and the business of design.', ''],
@@ -153,7 +153,7 @@ const WORK = [
   ['Film', 'FNPH Kaduna', 'A documentary shoot inside a federal neuro-psychiatric hospital.', ''],
   ['Motion', 'CompIntel', 'An eight-scene motion film, animated in the browser.', 'ink'],
   ['Built', 'TailorTab', 'Order management for working tailors.', ''],
-  ['Built', 'RentTrack', 'Property management for multi-unit landlords — PRD through to a prompt pack.', ''],
+  ['Built', 'RentTrack', 'Property management for multi-unit landlords, PRD through to a prompt pack.', ''],
   ['Built', 'Lumière by Bee', 'A photography pricing site that answers the question before the call.', ''],
   ['Report', 'Matasa360', 'Multi-platform campaign reporting, rebuilt with corrected data.', ''],
   ['Scale', '150+ trained', 'Across two cohorts, the LMS, physical classes and pro bono sessions.', 'ink'],
@@ -290,7 +290,7 @@ if (swapBtn) {
     page.querySelector('.sp-mark').textContent = b.mark;
     page.querySelector('.sp-name').textContent = b.name;
     page.querySelector('.sp-line').textContent = b.line;
-    document.getElementById('swap-count').textContent = `${bi + 1} of ${brands.length} — still fine, isn't it?`;
+    document.getElementById('swap-count').textContent = `${bi + 1} of ${brands.length}, still fine, isn't it?`;
   });
 }
 

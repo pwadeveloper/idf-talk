@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Presenter notes — UX design and AI</title>
+<title>Presenter notes · UX design and AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
 </head>
 <body>
   <div class="top">
-    <p class="where">Slide <b id="num">—</b> of <b id="total">—</b> · <span id="where-title">…</span></p>
+    <p class="where">Slide <b id="num">, </b> of <b id="total">, </b> · <span id="where-title">…</span></p>
     <div class="clocks">
       <span class="remain" id="remain"></span>
       <span class="tod" id="tod"></span>
@@ -62,11 +62,11 @@
   <div class="main">
     <div class="notes">
       <h1 class="slide-title" id="title">Waiting for the deck…</h1>
-      <div class="note-body none" id="note">Open the deck window and press <b>P</b>, or keep this window beside it — it follows along.</div>
+      <div class="note-body none" id="note">Open the deck window and press <b>P</b>, or keep this window beside it, it follows along.</div>
     </div>
     <div class="side">
       <div class="preview"><iframe id="prev-frame" src="index.html?view=mini#1" title="Current slide"></iframe></div>
-      <div class="next"><p class="k">Next</p><p class="v" id="next-title">—</p></div>
+      <div class="next"><p class="k">Next</p><p class="v" id="next-title">, </p></div>
       <div class="bar"><i id="bar"></i></div>
     </div>
   </div>
@@ -92,7 +92,7 @@ function paint() {
   el('num').textContent = String(state.slide).padStart(2, '0');
   el('total').textContent = state.total;
   el('where-title').textContent = state.title || '';
-  el('title').textContent = state.title || '—';
+  el('title').textContent = state.title || ', ';
   const n = el('note');
   n.textContent = state.note || 'No notes on this slide.';
   n.classList.toggle('none', !state.note);

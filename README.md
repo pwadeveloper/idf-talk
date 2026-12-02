@@ -1,11 +1,11 @@
-# UX design and AI — IxDF Birmingham, 3 December 2026
+# UX design and AI · IxDF Birmingham, 3 December 2026
 
 A talk deck that is a web page. 28 slides, keyboard-driven, with a presenter
 window for a second screen.
 
 ## Running it
 
-Open `index.html` in a browser. That's it — no build step, no dependencies.
+Open `index.html` in a browser. That's it, no build step, no dependencies.
 For the live demos and the presenter window to behave, serve it rather than
 opening the file directly:
 
@@ -19,7 +19,7 @@ opening the file directly:
    next slide's title, the session timer and a countdown to the hour.
 3. Drag that window to your own screen.
 
-Either window drives the other — arrow keys, the on-screen buttons, and the
+Either window drives the other, arrow keys, the on-screen buttons, and the
 timer all stay in step. If pop-ups are blocked, just open `notes.html`
 yourself in a second window; it links up on its own.
 
@@ -43,14 +43,16 @@ silently.
 
 | File | Where it lands |
 | --- | --- |
-| `cover.jpg` | Right-hand panel of the title slide — your headshot |
+| `cover.jpg` | Right-hand panel of the title slide, your headshot |
 | `detail-1.jpg` `detail-2.jpg` | Slide 06, The Film & Content School Africa |
 | `focus-1.jpg` `focus-2.jpg` | Focus on desktop and on a phone |
 | `detail-3.jpg` `detail-4.jpg` | The granular craft slides in Part 02 |
 | `slop-paper/launch/dash/dev.jpg` | The four default AI looks, for the comparison |
-| `tobi-article.jpg` | The skill slide in Part 03 — a screenshot of Tobi's post |
+| `tobi-article.jpg` | The skill slide in Part 03, Tobi's "AI Slop" article |
+| `tobi-article-2.jpg` | The critique-pass slide, Tobi's "Real Studio" article |
+| `detail-5.jpg` | Wandar's landing page, the "decided" half of the comparison |
 | `studio.jpg` | Spare landscape frame |
-| `lms-desktop.jpg` `lms-phone.jpg` | Spare — the KayKav LMS |
+| `lms-desktop.jpg` `lms-phone.jpg` | Spare, the KayKav LMS |
 | `work-1.jpg` … `work-6.jpg` | Picture tiles on the draggable work canvas |
 
 JPG or PNG both work; the names just need to match. Landscape files for the
