@@ -51,6 +51,8 @@ silently.
 | `tobi-article.jpg` | The skill slide in Part 03, Tobi's "AI Slop" article |
 | `tobi-article-2.jpg` | The critique-pass slide, Tobi's "Real Studio" article |
 | `detail-5.jpg` | Wandar's landing page, the "decided" half of the comparison |
+| `research.jpg` `personas.jpg` | Ebi, interviews and the personas built from them (Part 02) |
+| `flow.jpg` | Ebi, the information architecture (Part 04) |
 | `studio.jpg` | Spare landscape frame |
 | `lms-desktop.jpg` `lms-phone.jpg` | Spare, the KayKav LMS |
 | `work-1.jpg` … `work-6.jpg` | Picture tiles on the draggable work canvas |
